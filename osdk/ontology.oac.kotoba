@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7231
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.autorepairpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7231")
+  (:iri-base "https://itonami.cloud/ns/auto-repair-practice#")
+
+  (class :auto-repair-practice/VehicleRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:auto-repair-practice/DomainGovernedArtifact])
+    (:primary-key :auto-repair-practice/entityId)
+    (:required [:auto-repair-practice/entityId :auto-repair-practice/vin :auto-repair-practice/make :auto-repair-practice/model :auto-repair-practice/year :auto-repair-practice/odometerKm :auto-repair-practice/lastServiceAt])
+    (:invariant "No RepairWorkOrder with governorDecision='approve' may have humanSignOff=false when riskScore exceeds safetyCriticalThreshold.")
+    (:meaning "Safety gate"))
+
+  (class :auto-repair-practice/DiagnosticScan
+    (:extends [:kotoba/Resource])
+    (:implements [:auto-repair-practice/DomainGovernedArtifact])
+    (:primary-key :auto-repair-practice/entityId)
+    (:required [:auto-repair-practice/entityId :auto-repair-practice/scanTimestamp :auto-repair-practice/faultCodeCount :auto-repair-practice/sensorConfidence :auto-repair-practice/requiresHumanReview :auto-repair-practice/robotId])
+    (:invariant "A RobotActor may only propose actions whose capability is listed in its capabilities field; lift operations require explicit 'lift' capabili")
+    (:meaning "Capability constraint"))
+
+  (class :auto-repair-practice/RepairWorkOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:auto-repair-practice/DomainGovernedArtifact])
+    (:primary-key :auto-repair-practice/entityId)
+    (:required [:auto-repair-practice/entityId :auto-repair-practice/status :auto-repair-practice/estimatedHours :auto-repair-practice/governorDecision :auto-repair-practice/governorTimestamp :auto-repair-practice/humanSignOff])
+    (:invariant "Once a ServiceRecord has completedAt set, no property may be modified; corrections require a new linked ServiceRecord.")
+    (:meaning "Audit integrity"))
+
+  (class :auto-repair-practice/AutoRepairGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:auto-repair-practice/DomainGovernedArtifact])
+    (:primary-key :auto-repair-practice/entityId)
+    (:required [:auto-repair-practice/entityId :auto-repair-practice/policyVersion :auto-repair-practice/maxConcurrentActions :auto-repair-practice/safetyCriticalThreshold :auto-repair-practice/lastAuditAt])
+    (:invariant "A DiagnosticScan may only trigger a RepairWorkOrder if scanTimestamp is within 72 hours of the work order creation.")
+    (:meaning "Temporal validity"))
+
+  (class :auto-repair-practice/ServiceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:auto-repair-practice/DomainGovernedArtifact])
+    (:primary-key :auto-repair-practice/entityId)
+    (:required [:auto-repair-practice/entityId :auto-repair-practice/completedAt :auto-repair-practice/totalCost :auto-repair-practice/partsUsedCount :auto-repair-practice/robotAssisted :auto-repair-practice/notes])
+    (:invariant "Every governorDecision on a RepairWorkOrder must have a corresponding entry in the AutoRepairGovernor audit ledger with a timestamp >= gover")
+    (:meaning "Ledger continuity"))
+
+  (class :auto-repair-practice/RobotActor
+    (:extends [:kotoba/Resource])
+    (:implements [:auto-repair-practice/DomainGovernedArtifact])
+    (:primary-key :auto-repair-practice/entityId)
+    (:required [:auto-repair-practice/entityId :auto-repair-practice/robotModel :auto-repair-practice/capabilities :auto-repair-practice/uptimePercent :auto-repair-practice/lastCalibrationAt :auto-repair-practice/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The diagnostic and lift-assist robot that proposes physical actions under governor gating."))
+
+  (relation :auto-repair-practice/vehicleHasDiagnosticScans
+    (:from :auto-repair-practice/VehicleRecord)
+    (:to :auto-repair-practice/DiagnosticScan)
+    (:foreign-key :auto-repair-practice/entityId))
+
+  (relation :auto-repair-practice/diagnosticScanTriggersWorkOrder
+    (:from :auto-repair-practice/DiagnosticScan)
+    (:to :auto-repair-practice/RepairWorkOrder)
+    (:foreign-key :auto-repair-practice/entityId))
+
+  (relation :auto-repair-practice/repairWorkOrderCompletesServiceRecord
+    (:from :auto-repair-practice/RepairWorkOrder)
+    (:to :auto-repair-practice/ServiceRecord)
+    (:foreign-key :auto-repair-practice/entityId))
+
+  (relation :auto-repair-practice/autoRepairGovernorGatesWorkOrder
+    (:from :auto-repair-practice/AutoRepairGovernor)
+    (:to :auto-repair-practice/RepairWorkOrder)
+    (:foreign-key :auto-repair-practice/entityId))
+
+  (relation :auto-repair-practice/robotActorPerformsScan
+    (:from :auto-repair-practice/RobotActor)
+    (:to :auto-repair-practice/DiagnosticScan)
+    (:foreign-key :auto-repair-practice/entityId))
+
+  (action :auto-repair-practice/initiate-diagnostic-scan
+    (:target :auto-repair-practice/DiagnosticScan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Robot proposes a new diagnostic scan on a vehicle; the governor evaluates whether the scan can proceed or requires human review."))
+
+  (action :auto-repair-practice/approve-governor-decision
+    (:target :auto-repair-practice/RepairWorkOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "A human operator approves a governor-gated work order, allowing safety-critical robot actions to proceed."))
+
+  (action :auto-repair-practice/complete-service-record
+    (:target :auto-repair-practice/ServiceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes a service record after all work orders are completed and parts are logged."))
+
+  (action :auto-repair-practice/calibrate-robot-actor
+    (:target :auto-repair-practice/RobotActor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers a calibration cycle for the robot actor, updating its lastCalibrationAt timestamp and resetting drift counters."))
+
+  (action :auto-repair-practice/update-governor-policy
+    (:target :auto-repair-practice/AutoRepairGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Applies a new policy version to the Auto Repair Governor, updating thresholds and concurrent action limits."))
+
+)
