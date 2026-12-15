@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-723-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco7231",
+  "ontologySha256": "6fdaaf852567cb31857493d2973751c02659c98766fde00eebae480468ab074b",
+  "ontologyMetadataSha256": "f34811aaa58096f5a4244fb6157641e2dc8d88ccce48c7b2e01f73b2a2c72a2e",
+  "sdkTreeSha256": "42ee000ba7e65ec4e03679ccdba240b702ad4048132d77b3fb5f732c488ddd60",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "ccfd9844cfd194dce14180ac82173fb6718131f27d4d3221955b6d6c9982c2d2"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6de913e10faa46503b2c40ac1ebca710252921df8d9e8af2dbaa5cd32ed80596"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2d513c7e1e6981e54fcf7b9d4ab7bce3ae8a2b6ddc5a4ce218cc1b93e333d22e"
+    },
+    {
+      "path": "sdk/ontology/actions/approveGovernorDecision.ts",
+      "sha256": "5648f2a9865d104d2b94afb48659ab1601c2a6d801880f1dfac8dc79bfa51ada"
+    },
+    {
+      "path": "sdk/ontology/actions/calibrateRobotActor.ts",
+      "sha256": "44f9508be8229bbc7c481063f82a8e9ff4d9a72faae82b52fe2222ad1d7c726e"
+    },
+    {
+      "path": "sdk/ontology/actions/completeServiceRecord.ts",
+      "sha256": "cde9b85f5a18bfe5d311a0966800347fc92ec8d7a740bbb4f4bf8314747091d9"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateDiagnosticScan.ts",
+      "sha256": "764e900c4d8417956ede43a9c599933120dba2dc9e877f1c137435a10e66127d"
+    },
+    {
+      "path": "sdk/ontology/actions/updateGovernorPolicy.ts",
+      "sha256": "81d858ffd1d58b0ea303b71a95373084af8c35f35648ecd4d9c46985721f16d4"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "80548bd41431db3fb8a762dd58569dbd7661e835c3b7aefdc56bbe28746ee769"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "602eb0369f7950ab031b3188ebe0008e9192bedf1afe26b46e22d3f0d3343b9c"
+    },
+    {
+      "path": "sdk/ontology/objects/AutoRepairGovernor.ts",
+      "sha256": "a0f78cbb4b888cba1cfaad946fc5496bd86a8e55f43fcaa94099562028653162"
+    },
+    {
+      "path": "sdk/ontology/objects/DiagnosticScan.ts",
+      "sha256": "84931210c29ebe90145a729ac9828a272a9465bbc23e19ef168d03287afe1cc8"
+    },
+    {
+      "path": "sdk/ontology/objects/RepairWorkOrder.ts",
+      "sha256": "dbd702878b594d050ee90f1fbbea7406a746501ab0562496dc0637e5142c4162"
+    },
+    {
+      "path": "sdk/ontology/objects/RobotActor.ts",
+      "sha256": "087f1e6cb2e966d281dcd1d8fcc96dec552e8851c2f4e12a3d01daf2c1ffdd11"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceRecord.ts",
+      "sha256": "aa028c4c641771ea9ecd62715bfc9af0dbecdfda3f351a6ac044b35c526bbae9"
+    },
+    {
+      "path": "sdk/ontology/objects/VehicleRecord.ts",
+      "sha256": "95f2a66f61867e8d034212ae1d6fc088fee7854c9593097c2e10d30498064165"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
