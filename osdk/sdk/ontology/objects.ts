@@ -1,6 +1,6 @@
-export { AutoRepairGovernor } from './objects/AutoRepairGovernor.js';
-export { DiagnosticScan } from './objects/DiagnosticScan.js';
-export { RepairWorkOrder } from './objects/RepairWorkOrder.js';
-export { RobotActor } from './objects/RobotActor.js';
-export { ServiceRecord } from './objects/ServiceRecord.js';
-export { VehicleRecord } from './objects/VehicleRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco7231ConceptNode } from './objects/Isco7231ConceptNode.js';
+export { Isco7231CrosswalkEdge } from './objects/Isco7231CrosswalkEdge.js';
+export { Isco7231Receipt } from './objects/Isco7231Receipt.js';
+export { Isco7231SchemeEntry } from './objects/Isco7231SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
